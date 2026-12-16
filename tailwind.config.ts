@@ -76,8 +76,8 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        heading: ["Syne", "sans-serif"],
-        body: ["DM Sans", "sans-serif"],
+        heading: ["Syne", "Syne Fallback", "Syne Fallback Android", "sans-serif"],
+        body: ["DM Sans", "DM Sans Fallback", "DM Sans Fallback Android", "sans-serif"],
         mono: ["DM Mono", "monospace"],
       },
       keyframes: {

@@ -42,7 +42,7 @@ export const Layout = () => {
       <main id="contenu" tabIndex={-1} className="outline-none">
         <Suspense
           fallback={
-            <div className="flex min-h-[60vh] items-center justify-center" role="status" aria-live="polite">
+            <div className="flex min-h-screen items-center justify-center" role="status" aria-live="polite">
               <span className="sr-only">Chargement de la page…</span>
               <span className="h-10 w-10 animate-spin rounded-full border-2 border-brand-blue/20 border-t-brand-blue" />
             </div>

@@ -334,7 +334,15 @@ export default function HomePageEn() {
   return (
     <>
       {market === "MA" ? <HeroMA /> : <HeroBE />}
-      <Suspense fallback={null}>
+      {/* Hauteur réservée ≈ contenu réel : le Footer ne remonte pas sous le hero pendant le chargement. */}
+      <Suspense
+        fallback={
+          <div
+            aria-hidden
+            className="min-h-[8900px] sm:min-h-[7100px] lg:min-h-[6000px] xl:min-h-[5800px]"
+          />
+        }
+      >
         <HomeFaqJsonLd />
         <HomeBelowFold market={market} />
       </Suspense>
