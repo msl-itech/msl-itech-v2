@@ -80,9 +80,9 @@ export const BLOG_HUBS: BlogHub[] = [
     slug: "belgique",
     name: "Odoo en Belgique",
     ctaLabel: "Parler à un consultant Odoo en Belgique",
-    ctaPath: "/contact?pays=BE",
+    ctaPath: "/contact?pays=be",
     pillarPath: "/blog/belgique",
-    defaultServicePath: "/contact?pays=BE",
+    defaultServicePath: "/contact?pays=be",
     intro:
       "MSL-iTECH accompagne les PME belges dans leur déploiement Odoo, à distance depuis le Maroc avec des tarifs 20 à 50 % plus accessibles que les grands cabinets d'intégration belges. Ce hub regroupe nos articles dédiés au marché belge : réglementation, fiscalité, cas d'usage et retours d'expérience. Le contenu est en français — tant que le public cible reste francophone, pas de hreflang nécessaire. Chaque article est rédigé en tenant compte des spécificités belges : TVA, comptabilité PCMN, obligations légales et écosystème local.",
     mslBlock:

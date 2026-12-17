@@ -1884,7 +1884,6 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "sage-vs-odoo-maroc-comparatif-2026",
-    noIndex: true,
     title: "Sage vs Odoo au Maroc : le comparatif que les éditeurs n'osent pas faire",
     metaTitle: "Sage vs Odoo au Maroc : le comparatif honnête en 2026",
     metaDescription:

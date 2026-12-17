@@ -205,7 +205,7 @@ function Pillars() {
           style={{ backgroundColor: "var(--blue)" }}
         >
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[28px]">
-            <img src={pillarErp} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35 transition duration-700 group-hover:opacity-50 group-hover:scale-105" />
+            <img src={pillarErp} alt="Deux écrans sur un bureau affichant des tableaux de bord avec des graphiques de gestion" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35 transition duration-700 group-hover:opacity-50 group-hover:scale-105" />
             <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(18,77,90,0.85) 0%, rgba(10,45,54,0.92) 100%)" }} />
             <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full opacity-25 blur-3xl" style={{ backgroundColor: "var(--gold)" }} />
           </div>
@@ -236,7 +236,7 @@ function Pillars() {
 
         <Link to="/creation-web" className="group relative isolate flex min-h-[250px] flex-col justify-between rounded-[28px] p-7 lg:col-span-2">
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[28px]">
-            <img src={pillarWeb} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            <img src={pillarWeb} alt="Panneaux translucides superposés sur un fond bleu pétrole" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-black/85 via-brand-black/45 to-brand-black/20" />
           </div>
           <div className="absolute -top-4 right-5 z-20"><Sticker rotate={-6}>Pilier 02</Sticker></div>
@@ -252,7 +252,7 @@ function Pillars() {
 
         <Link to="/marketing-digital" className="group relative isolate flex min-h-[250px] flex-col justify-between rounded-[28px] p-7 lg:col-span-2">
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[28px]">
-            <img src={pillarMarketing} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            <img src={pillarMarketing} alt="Graphique en barres dorées avec une courbe ascendante sur fond bleu pétrole" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-black/85 via-brand-black/45 to-brand-black/20" />
           </div>
           <div className="absolute -top-4 right-5 z-20"><Sticker rotate={7}>Pilier 03</Sticker></div>
@@ -269,6 +269,18 @@ function Pillars() {
     </section>
   );
 }
+
+const sectorImageAlt: Record<string, string> = {
+  HORECA: "Serveur dans un restaurant éclairé par le soleil couchant",
+  "BTP & Construction": "Grues et structure d'un bâtiment en construction au coucher du soleil",
+  "Santé & Pharma": "Deux soignants en blouse blanche échangeant dans une salle de consultation",
+  "Commerce & Stock": "Employé consultant une tablette dans une allée d'entrepôt",
+  "Commerce de gros": "Employé consultant une tablette dans une allée d'entrepôt",
+  "Transport & Logistique": "Camions de transport stationnés au crépuscule",
+  Logistique: "Camions de transport stationnés au crépuscule",
+  Tourisme: "Cour intérieure bordée de palmiers et d'arcades au soleil couchant",
+  Agroalimentaire: "Pain et produits alimentaires dans un atelier de fabrication",
+};
 
 const sectorsBE = [
   { label: "HORECA", desc: "Restaurants, cafés, hôtels", img: sectorHoreca, to: "/odoo-horeca-maroc" as string | null },
@@ -342,7 +354,7 @@ function Sectors({ market }: { market: "BE" | "MA" }) {
             const isFeature = i === 0;
             const Card = (
               <div className="group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-[28px] ring-1 ring-black/5 shadow-[0_18px_45px_-22px_rgba(13,13,13,0.4)] transition-shadow duration-500 hover:shadow-[0_30px_70px_-25px_rgba(18,77,90,0.55)]">
-                <img src={s.img} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.08]" />
+                <img src={s.img} alt={sectorImageAlt[s.label]} loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.08]" />
                 <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-black via-brand-black/80 via-45% to-brand-black/20" />
                 <div aria-hidden className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "radial-gradient(420px 220px at 50% 100%, rgba(255,221,87,0.35), transparent 70%)" }} />
                 <div className="absolute inset-x-5 top-5 flex items-start justify-between gap-3">
@@ -414,6 +426,7 @@ function CaseStudy({ market }: { market: "BE" | "MA" }) {
             { k: "1", v: "seul outil" },
           ],
           img: caseMa,
+          imageAlt: "Grues sur un chantier au soleil couchant",
         }
       : {
           tag: "Immobilier social · Bruxelles",
@@ -424,6 +437,7 @@ function CaseStudy({ market }: { market: "BE" | "MA" }) {
             { k: "v18·v19", v: "certifiés" },
           ],
           img: caseBe,
+          imageAlt: "Façade d'un immeuble résidentiel en briques avec des fenêtres illuminées",
         };
 
   return (
@@ -446,7 +460,7 @@ function CaseStudy({ market }: { market: "BE" | "MA" }) {
       <div className="grid gap-5 lg:grid-cols-5">
         <div className="relative lg:col-span-3">
           <div className="relative h-full min-h-[420px] overflow-hidden rounded-[28px] border shadow-[0_30px_80px_-30px_rgba(18,77,90,0.3)]" style={{ borderColor: "var(--grey-light)" }}>
-            <img src={data.img} alt={`Référence Odoo — projet réalisé pour ${data.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={data.img} alt={data.imageAlt} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute left-6 top-6"><Sticker rotate={-6}>Référence vérifiée</Sticker></div>
           </div>
         </div>

@@ -135,6 +135,15 @@ const sectors = [
   { label: "Tourisme & Agences", href: "/odoo-tourisme-maroc", image: sectorTourism, icon: Compass },
 ];
 
+const sectorImageAlt: Record<string, string> = {
+  "HORECA & Hôtellerie": "Serveur dans un restaurant éclairé par le soleil couchant",
+  "BTP & Chantiers": "Grues et structure d'un bâtiment en construction au coucher du soleil",
+  "Santé & Pharmacie": "Deux soignants en blouse blanche échangeant dans une salle de consultation",
+  "Commerce & Distribution": "Employé consultant une tablette dans une allée d'entrepôt",
+  "Transport & Logistique": "Camions de transport stationnés au crépuscule",
+  "Tourisme & Agences": "Cour intérieure bordée de palmiers et d'arcades au soleil couchant",
+};
+
 const cities = [
   { name: "Marrakech", href: "/integrateur-odoo-marrakech", local: true },
   { name: "Casablanca", href: "/integrateur-odoo-casablanca", local: false },
@@ -151,6 +160,7 @@ const steps = [
     desc: "Analyse de vos processus métier, identification des modules Odoo prioritaires et estimation du périmètre projet.",
     icon: ClipboardCheck,
     image: stepAuditImg,
+    imageAlt: "Consultant analysant des graphiques colorés sur un ordinateur portable",
     tag: "Phase initiale",
     highlights: ["Cartographie des flux", "Choix des modules prioritaires", "Estimation forfaitaire claire"],
   },
@@ -160,6 +170,7 @@ const steps = [
     desc: "Paramétrage natif d'Odoo, développements de modules sur mesure et intégrations avec vos outils existants.",
     icon: Sliders,
     image: stepStrategyImg,
+    imageAlt: "Deux personnes analysant des graphiques sur une tablette et des documents",
     tag: "Développement & Intégration",
     highlights: ["Paramétrage natif Odoo", "Modules métier sur mesure", "Connecteurs API & CGNC"],
   },
@@ -169,6 +180,7 @@ const steps = [
     desc: "Extraction, nettoyage et import sécurisé de vos données depuis Excel, Sage, ou votre ancien logiciel.",
     icon: Database,
     image: stockHero,
+    imageAlt: "Allées d'un entrepôt avec des rayonnages remplis de cartons",
     tag: "Sécurité & Intégrité",
     highlights: ["Reprise des historiques Sage/Excel", "Nettoyage & dédoublonnage", "Import sécurisé Odoo"],
   },
@@ -178,6 +190,7 @@ const steps = [
     desc: "Formation de vos équipes, recette utilisateur et accompagnement au démarrage en production.",
     icon: GraduationCap,
     image: stepExecutionImg,
+    imageAlt: "Équipe travaillant sur des écrans affichant des interfaces colorées",
     tag: "Go-Live & Adoption",
     highlights: ["Formation utilisateurs dédiée", "Recette opérationnelle", "Accompagnement physique au go-live"],
   },
@@ -187,6 +200,7 @@ const steps = [
     desc: "Hotline dédiée, correctifs, montées de version et développements complémentaires post-démarrage.",
     icon: Headphones,
     image: stepReportingImg,
+    imageAlt: "Main pointant des graphiques sur une tablette au-dessus de documents",
     tag: "Pérennité & Maintenance",
     highlights: ["Hotline réactive locale", "Correctifs & maintenance", "Montées de version v18 & v19"],
   },
@@ -343,7 +357,7 @@ export default function IntegrateurOdooMarocPage() {
                 >
                   <img
                     src={heroMaImg}
-                    alt="Intégrateur Odoo certifié au Maroc — MSL-iTECH"
+                    alt="Gratte-ciel et immeubles résidentiels au soleil couchant"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     loading="eager"
                     fetchPriority="high"
@@ -563,7 +577,7 @@ export default function IntegrateurOdooMarocPage() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-grey/10">
                     <img
                       src={s.image}
-                      alt={s.label}
+                      alt={sectorImageAlt[s.label]}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -754,7 +768,7 @@ export default function IntegrateurOdooMarocPage() {
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-blue/10">
                         <img
                           src={currentStep.image}
-                          alt={currentStep.title}
+                          alt={currentStep.imageAlt}
                           className="h-full w-full object-cover transition duration-700 hover:scale-105"
                           loading="lazy"
                         />
@@ -917,7 +931,7 @@ export default function IntegrateurOdooMarocPage() {
                 <div className="relative isolate overflow-hidden rounded-3xl border bg-brand-white p-3 shadow-xl" style={{ borderColor: "var(--grey-light)" }}>
                   <img
                     src={pillarErp}
-                    alt="Périmètre d'intervention ERP Odoo Maroc — MSL-iTECH"
+                    alt="Deux écrans sur un bureau affichant des tableaux de bord avec des graphiques de gestion"
                     className="aspect-[4/3] w-full rounded-2xl object-cover"
                     loading="lazy"
                   />
@@ -964,6 +978,7 @@ export default function IntegrateurOdooMarocPage() {
                   desc: "Déploiement Odoo multi-société pour un groupe hôtelier : 12 sociétés, comptabilité consolidée, RH mutualisée et reporting groupe unifié.",
                   href: "/realisations/nasli-holding",
                   image: sectorScaleup,
+                  imageAlt: "Collaborateurs réunis autour d'une table avec des ordinateurs portables",
                 },
                 {
                   name: "Edge Sport Maroc",
@@ -971,6 +986,7 @@ export default function IntegrateurOdooMarocPage() {
                   desc: "Implémentation Odoo pour la gestion commerciale, le stock multi-entrepôts et la facturation conforme DGI dans le secteur des articles de sport.",
                   href: "/realisations/edge-sport-maroc",
                   image: stockHero,
+                  imageAlt: "Allées d'un entrepôt avec des rayonnages remplis de cartons",
                 },
                 {
                   name: "TPMR Maroc",
@@ -978,6 +994,7 @@ export default function IntegrateurOdooMarocPage() {
                   desc: "Mise en place d'Odoo pour la planification des tournées, la facturation des prestations et le suivi de flotte dans le transport de personnes à mobilité réduite.",
                   href: "/realisations/tpmr-maroc",
                   image: transportHero,
+                  imageAlt: "Autocars alignés sur une route au soleil couchant",
                 },
               ].map((c) => (
                 <Link
@@ -989,7 +1006,7 @@ export default function IntegrateurOdooMarocPage() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-grey/10">
                     <img
                       src={c.image}
-                      alt={c.name}
+                      alt={c.imageAlt}
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -1149,7 +1166,7 @@ export default function IntegrateurOdooMarocPage() {
                         {/* Photo de profil haute définition */}
                         <img
                           src={member.photo}
-                          alt={member.name}
+                          alt={`Portrait de ${member.name}, ${member.role}`}
                           className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
                           loading="lazy"
                         />

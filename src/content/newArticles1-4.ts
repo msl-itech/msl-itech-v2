@@ -8,7 +8,7 @@ export const newArticles1to4: BlogPost[] = [
     metaTitle:
       "Facturation électronique Maroc : qui est concerné, quand et que faire",
     metaDescription:
-      "Obligation DGI : entreprises concernées, calendrier, formats acceptés et méthode pour basculer sans arrêter votre activité. Vérifiez votre cas en 2 min.",
+      "Facturation électronique au Maroc : entreprises concernées, calendrier et actions concrètes pour préparer votre PME au nouveau dispositif DGI.",
     excerpt:
       "La facturation électronique devient obligatoire au Maroc par étapes. Ce guide vous dit qui est concerné, à quelle date, et ce que vous devez changer concrètement dans votre façon de facturer.",
     category: "Conformité & DGI",

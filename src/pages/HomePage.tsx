@@ -87,12 +87,14 @@ function Sticker({
 /* ------------------------------ Hero ------------------------------ */
 function HeroShell({
   bgImage,
+  imageAlt,
   eyebrow,
   titleTop,
   titleAccent,
   description,
 }: {
   bgImage: string;
+  imageAlt: string;
   eyebrow: string;
   titleTop: string;
   titleAccent: string;
@@ -220,7 +222,7 @@ function HeroShell({
                   <source media="(max-width: 767px)" srcSet={EMPTY_IMAGE} />
                   <img
                     src={bgImage}
-                    alt="MSL-iTECH, partenaire officiel Odoo au Maroc"
+                    alt={imageAlt}
                     className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     loading="eager"
                     fetchPriority="high"
@@ -304,6 +306,7 @@ function HeroBE() {
   return (
     <HeroShell
       bgImage={heroBeImg}
+      imageAlt="Trois écrans sur un bureau affichant des tableaux de bord avec des graphiques de gestion"
       eyebrow="Odoo Silver Partner · Maroc → Belgique & Canada"
       titleTop="L'expertise d'un Odoo Silver Partner certifié."
       titleAccent="Des tarifs repensés."
@@ -316,6 +319,7 @@ function HeroMA() {
   return (
     <HeroShell
       bgImage={heroMaImg}
+      imageAlt="Gratte-ciel et immeubles résidentiels au soleil couchant"
       eyebrow="Partenaire officiel Odoo · Maroc"
       titleTop="Vous avez dépassé Excel."
       titleAccent="Passez à la vitesse supérieure."
