@@ -135,6 +135,7 @@ const DYNAMIC_PREFIXES = ["/blog/", "/realisations/", "/en/"];
 const ALWAYS_PASS = [
   /\.[a-zA-Z0-9]+$/,     // tout ce qui a une extension (.js, .css, .png, .webp…)
   /^\/api\//,            // routes API
+  /^\/admin(\/|$)/,      // espace admin (hors cache, bloqué dans robots.txt)
   /^\/sitemap\.xml/,
   /^\/robots\.txt/,
   /^\/llms/,             // llms.txt, llms-full.txt
