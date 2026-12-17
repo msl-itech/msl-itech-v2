@@ -158,6 +158,12 @@ export default function ChatBot() {
   const [emailCaptured, setEmailCaptured] = useState(false);
   const matchedKeysRef = useRef<Set<string>>(new Set());
   const scrollerRef = useRef<HTMLDivElement>(null);
+  // Identifiant de conversation gardé en mémoire seulement (rien n'est stocké dans le navigateur).
+  const conversationIdRef = useRef<string>(
+    typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`,
+  );
 
   const tracker = getTracker();
   const behaviorScore = computeBehaviorScore();
@@ -313,6 +319,8 @@ export default function ChatBot() {
           body: JSON.stringify({
             messages: next.map(({ role, content }) => ({ role, content })),
             behaviorScore,
+            conversationId: conversationIdRef.current,
+            pagePath: pathname,
           }),
         });
 

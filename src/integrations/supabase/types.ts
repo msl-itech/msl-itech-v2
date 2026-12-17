@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_invites: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
+      chat_questions: {
+        Row: {
+          conversation_id: string
+          created_at: string
+          id: string
+          page_path: string | null
+          palier: string | null
+          position: number
+          question: string
+          topic: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id: string
+          created_at?: string
+          id?: string
+          page_path?: string | null
+          palier?: string | null
+          position?: number
+          question: string
+          topic?: string
+        }
+        Update: {
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          page_path?: string | null
+          palier?: string | null
+          position?: number
+          question?: string
+          topic?: string
+        }
+        Relationships: []
+      }
       lead_sequence_sends: {
         Row: {
           error: string | null
@@ -26,6 +76,7 @@ export type Database = {
           step: number
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           error?: string | null
           id?: string
@@ -71,12 +122,13 @@ export type Database = {
           segment: string
           started_at: string
           status: string
-          template_data: Json
+          template_data: NonNullable<Json>
           tool_slug: string
           unsubscribe_token: string
           unsubscribed_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company?: string | null
           current_step?: number
@@ -89,7 +141,7 @@ export type Database = {
           segment: string
           started_at?: string
           status?: string
-          template_data?: Json
+          template_data?: NonNullable<Json>
           tool_slug: string
           unsubscribe_token?: string
           unsubscribed_at?: string | null
@@ -107,11 +159,61 @@ export type Database = {
           segment?: string
           started_at?: string
           status?: string
-          template_data?: Json
+          template_data?: NonNullable<Json>
           tool_slug?: string
           unsubscribe_token?: string
           unsubscribed_at?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      site_visits: {
+        Row: {
+          created_at: string
+          device: string | null
+          id: string
+          lang: string | null
+          path: string
+          referrer_host: string | null
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          device?: string | null
+          id?: string
+          lang?: string | null
+          path: string
+          referrer_host?: string | null
+          session_id: string
+        }
+        Update: {
+          created_at?: string
+          device?: string | null
+          id?: string
+          lang?: string | null
+          path?: string
+          referrer_host?: string | null
+          session_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -120,10 +222,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_dashboard: { Args: { _days?: number }; Returns: Json }
+      claim_admin_role: { Args: Record<PropertyKey, never>; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -250,6 +360,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

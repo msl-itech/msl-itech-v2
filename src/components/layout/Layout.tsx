@@ -11,6 +11,7 @@ import { initTracker, trackPageVisit } from "@/lib/visitor-tracker";
 import { CookieConsent } from "@/components/CookieConsent";
 import { FeaturedArticlePopup } from "@/components/FeaturedArticlePopup";
 import { initAnalytics } from "@/lib/analytics";
+import { recordVisit } from "@/lib/site-visits";
 import { GlobalSEO } from "@/hooks/useProductSeo";
 
 export const Layout = () => {
@@ -24,6 +25,7 @@ export const Layout = () => {
 
   useEffect(() => {
     trackPageVisit(pathname);
+    return recordVisit(pathname);
   }, [pathname]);
 
   return (

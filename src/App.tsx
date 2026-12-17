@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -65,6 +65,11 @@ const IntegrateurOdooMarocPage = lazyRetry(() => import("./pages/IntegrateurOdoo
 const IntegrateurOdooMarrakechPage = lazyRetry(() => import("./pages/IntegrateurOdooMarrakechPage"));
 const IntegrateurOdooCasablancaPage = lazyRetry(() => import("./pages/IntegrateurOdooCasablancaPage"));
 const AuditDigitalGratuitPage = lazyRetry(() => import("./pages/AuditDigitalGratuitPage"));
+
+const AdminShell = lazyRetry(() => import("./pages/admin/AdminShell"));
+const AdminDashboardPage = lazyRetry(() => import("./pages/admin/AdminDashboardPage"));
+const AdminLoginPage = lazyRetry(() => import("./pages/admin/AdminLoginPage"));
+const AdminResetPasswordPage = lazyRetry(() => import("./pages/admin/AdminResetPasswordPage"));
 
 const queryClient = new QueryClient();
 
@@ -153,6 +158,19 @@ const App = () => {
             <Route path="/en/case-studies" element={<CaseStudiesPage />} />
             <Route path="/en/our-approach" element={<OurApproachPage />} />
             <Route path="*" element={<NotFound />} />
+          </Route>
+          {/* Espace admin : hors Layout (pas de chatbot, pas de comptage de visites) */}
+          <Route
+            path="/admin"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-background" role="status" aria-label="Chargement" />}>
+                <AdminShell />
+              </Suspense>
+            }
+          >
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="connexion" element={<AdminLoginPage />} />
+            <Route path="reinitialisation" element={<AdminResetPasswordPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

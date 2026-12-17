@@ -1,6 +1,8 @@
 // Edge Function: Chatbot conversionnel MSL-iTECH
 // Streaming SSE via Lovable AI Gateway (Gemini 3 Flash par défaut)
 
+import { logQuestion } from "./logging.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -156,7 +158,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const { messages, behaviorScore = 0 } = await req.json();
+    const { messages, behaviorScore = 0, conversationId, pagePath } = await req.json();
     if (!Array.isArray(messages)) {
       return new Response(JSON.stringify({ error: "messages must be an array" }), {
         status: 400,
@@ -171,6 +173,9 @@ Deno.serve(async (req: Request) => {
     const totalScore = Number(behaviorScore) + conversationalScore;
     const sector = detectSector(messages);
     const palier = getPalier(totalScore);
+
+    // Journal pour la page admin — n'empêche jamais la réponse.
+    await logQuestion({ conversationId, pagePath, palier, messages });
 
     // Garde uniquement les 10 derniers messages
     const trimmed = messages.slice(-10);
