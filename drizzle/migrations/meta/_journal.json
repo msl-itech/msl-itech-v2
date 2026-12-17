@@ -8,6 +8,13 @@
       "when": 1797511178326,
       "tag": "0000_admin_stats",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797517255911,
+      "tag": "0001_admin_stats_service_access",
+      "breakpoints": true
     }
   ]
 }

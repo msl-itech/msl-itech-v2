@@ -69,7 +69,6 @@ const AuditDigitalGratuitPage = lazyRetry(() => import("./pages/AuditDigitalGrat
 const AdminShell = lazyRetry(() => import("./pages/admin/AdminShell"));
 const AdminDashboardPage = lazyRetry(() => import("./pages/admin/AdminDashboardPage"));
 const AdminLoginPage = lazyRetry(() => import("./pages/admin/AdminLoginPage"));
-const AdminResetPasswordPage = lazyRetry(() => import("./pages/admin/AdminResetPasswordPage"));
 
 const queryClient = new QueryClient();
 
@@ -170,7 +169,6 @@ const App = () => {
           >
             <Route index element={<AdminDashboardPage />} />
             <Route path="connexion" element={<AdminLoginPage />} />
-            <Route path="reinitialisation" element={<AdminResetPasswordPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

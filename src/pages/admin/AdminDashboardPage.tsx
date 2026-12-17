@@ -1,14 +1,15 @@
-import { Navigate, useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
-import { supabase } from "@/integrations/supabase/client";
-import { useAdminSession } from "@/hooks/useAdminSession";
+import { AdminAccessError, clearAdminPassword, fetchAdminStats, getAdminPassword } from "@/lib/admin-access";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 type DayRow = { day: string; visits: number; page_views: number; conversations: number; questions: number };
+type RecentQuestion = { id: string | number; created_at: string; question: string; topic: string; page_path: string | null };
 type Dashboard = {
   totals: { visits: number; page_views: number; conversations: number; questions: number };
   by_day: DayRow[];
@@ -77,62 +78,33 @@ function RankList({ rows, unit }: { rows: { label: string; value: number }[]; un
 }
 
 export default function AdminDashboardPage() {
-  const { status, email } = useAdminSession();
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const asked = Number(params.get("jours"));
   const days = (PERIODS as readonly number[]).includes(asked) ? asked : 30;
-  const isAdmin = status === "admin";
+  const password = getAdminPassword();
 
   const dashboard = useQuery({
-    queryKey: ["admin-dashboard", days],
-    enabled: isAdmin,
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("admin_dashboard", { _days: days });
-      if (error) throw error;
-      return data as unknown as Dashboard;
-    },
+    queryKey: ["admin-stats", days],
+    enabled: !!password,
+    retry: false,
+    queryFn: () => fetchAdminStats<{ dashboard: Dashboard; recent: RecentQuestion[] }>(password!, days),
   });
 
-  const recent = useQuery({
-    queryKey: ["admin-recent-questions"],
-    enabled: isAdmin,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("chat_questions")
-        .select("id, created_at, question, topic, page_path")
-        .order("created_at", { ascending: false })
-        .order("id", { ascending: false })
-        .limit(50);
-      if (error) throw error;
-      return data;
-    },
-  });
+  const signOut = () => {
+    clearAdminPassword();
+    navigate("/admin/connexion", { replace: true });
+  };
 
-  if (status === "loading") {
-    return <div className="min-h-screen" role="status" aria-label="Chargement" />;
-  }
-  if (status === "signedOut") return <Navigate to="/admin/connexion" replace />;
+  const refused = dashboard.error instanceof AdminAccessError && dashboard.error.reason !== "unavailable";
+  useEffect(() => {
+    if (refused) clearAdminPassword();
+  }, [refused]);
 
-  const signOut = () => supabase.auth.signOut();
+  if (!password || refused) return <Navigate to="/admin/connexion" replace />;
 
-  if (status === "denied") {
-    return (
-      <main className="flex min-h-screen items-center justify-center px-4">
-        <div className="max-w-md rounded-xl border border-border bg-card p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-semibold">Accès non autorisé</h1>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Le compte {email} n'a pas accès aux statistiques. Si c'est une erreur, vérifiez que votre courriel est
-            confirmé et qu'il fait partie des adresses autorisées.
-          </p>
-          <Button className="mt-6" variant="outline" onClick={signOut}>
-            Se déconnecter
-          </Button>
-        </div>
-      </main>
-    );
-  }
-
-  const d = dashboard.data;
+  const recent = { isError: dashboard.isError, isLoading: dashboard.isLoading, data: dashboard.data?.recent };
+  const d = dashboard.data?.dashboard;
   const usage = d && d.totals.visits > 0 ? (d.totals.conversations / d.totals.visits) * 100 : null;
   const chartDays = d?.by_day.map((r) => ({ ...r, label: dayLabel(r.day) })) ?? [];
 

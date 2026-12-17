@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.admin_dashboard(integer) TO service_role;
