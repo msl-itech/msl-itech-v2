@@ -125,31 +125,47 @@ function poser(cle: string, valeur: string, restant = 20): void {
  * sinon un visiteur venu de ChatGPT apparaît en « direct » dès sa deuxième page.
  */
 export function marquerCanalClarity(): void {
-  let origine: Origine;
+  // Tout est enveloppé : cette fonction mesure, elle ne rend aucun service au
+  // visiteur. Quoi qu'il arrive à l'intérieur, le site doit continuer comme si
+  // elle n'existait pas.
+  try {
+    let origine: Origine;
+    let memo: string | null = null;
 
-  const memo = sessionStorage.getItem(CLE_MEMO);
-  if (memo) {
+    // En navigation privée, ou quand le stockage est bloqué, le simple accès à
+    // sessionStorage lève une exception. Lire doit donc être protégé autant
+    // qu'écrire.
     try {
-      origine = JSON.parse(memo) as Origine;
+      memo = window.sessionStorage.getItem(CLE_MEMO);
     } catch {
-      origine = classer(document.referrer, window.location.search);
+      memo = null;
     }
-  } else {
-    origine = classer(document.referrer, window.location.search);
-    // On ne mémorise pas « interne » : c'est le signe d'un appel trop tardif,
-    // pas d'une vraie origine.
-    if (origine.origine !== 'interne') {
+
+    if (memo) {
       try {
-        sessionStorage.setItem(CLE_MEMO, JSON.stringify(origine));
+        origine = JSON.parse(memo) as Origine;
       } catch {
-        /* navigation privée : on continue sans mémoire */
+        origine = classer(document.referrer, window.location.search);
+      }
+    } else {
+      origine = classer(document.referrer, window.location.search);
+      // On ne mémorise pas « interne » : c'est le signe d'un appel trop tardif,
+      // pas d'une vraie origine.
+      if (origine.origine !== 'interne') {
+        try {
+          window.sessionStorage.setItem(CLE_MEMO, JSON.stringify(origine));
+        } catch {
+          /* sans mémoire, on reclassera à chaque page : dégradé, pas cassé */
+        }
       }
     }
+
+    poser('mf_canal', origine.canal);
+    poser('mf_origine', origine.origine);
+
+    // La page d'arrivée, seulement à la première page de la visite.
+    if (!memo) poser('mf_entree', window.location.pathname.slice(0, 255));
+  } catch {
+    /* rien : aucune mesure ne justifie de casser une page */
   }
-
-  poser('mf_canal', origine.canal);
-  poser('mf_origine', origine.origine);
-
-  // La page d'arrivée, seulement à la première page de la visite.
-  if (!memo) poser('mf_entree', window.location.pathname.slice(0, 255));
 }
