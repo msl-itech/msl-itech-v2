@@ -13,21 +13,14 @@ import { PARTNER_STATUS_EN } from "@/lib/brand";
 import heroBeImg from "@/assets/hero-be.webp";
 import heroMaImg from "@/assets/hero-ma.webp";
 
-// Preload LCP hero images as early as possible (module-load side effect)
-if (typeof document !== "undefined") {
-  for (const href of [heroBeImg, heroMaImg]) {
-    if (document.head.querySelector(`link[rel="preload"][href="${href}"]`)) continue;
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "image";
-    link.href = href;
-    link.fetchPriority = "high";
-    document.head.appendChild(link);
-  }
-}
+// Le préchargement de l'image du hero est déclaré dans index.html (écrans ≥ 768 px).
 
 import { HeroCursorGlow } from "@/components/HeroCursorGlow";
 import { JsonLd } from "@/components/JsonLd";
+
+/** GIF transparent 1×1 : servi à la place de la photo du hero quand sa carte est masquée. */
+const EMPTY_IMAGE =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 const HomeBelowFold = lazy(() => import("@/pages/en/HomeBelowFoldEn"));
 const HomeFaqJsonLd = lazy(() =>
@@ -224,14 +217,20 @@ function HeroShell({
                 className="group relative col-span-4 hidden aspect-[4/3] overflow-hidden rounded-[24px] border md:col-span-2 md:row-span-2 md:block md:aspect-auto md:min-h-[540px]"
                 style={{ borderColor: "var(--grey-light)" }}
               >
-                <img
-                  src={bgImage}
-                  alt="MSL-iTECH, official Odoo partner in Morocco"
-                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                />
+                <picture>
+                  {/* Carte masquée sous 768 px : une image vide évite de télécharger la photo pour rien. */}
+                  <source media="(max-width: 767px)" srcSet={EMPTY_IMAGE} />
+                  <img
+                    src={bgImage}
+                    alt="MSL-iTECH, official Odoo partner in Morocco"
+                    className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    width={1400}
+                    height={788}
+                  />
+                </picture>
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{

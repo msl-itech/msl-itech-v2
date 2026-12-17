@@ -61,13 +61,14 @@ export function HeroCursorGlow({
         style={{
           width: size,
           height: size,
-          left: (pos?.x ?? 0) - half,
-          top: (pos?.y ?? 0) - half,
+          left: 0,
+          top: 0,
+          transform: `translate3d(${(pos?.x ?? 0) - half}px, ${(pos?.y ?? 0) - half}px, 0)`,
           opacity: visible ? intensity : 0,
           background: `radial-gradient(circle, ${color} 0%, rgba(255,255,255,0) 65%)`,
           filter: "blur(40px)",
           mixBlendMode: "screen",
-          willChange: "left, top, opacity",
+          willChange: "transform, opacity",
         }}
       />
     </div>

@@ -22,6 +22,10 @@ export function CookieConsent() {
   const lang = useLang();
   const t = ui(lang).cookies;
   const privacyPath = localizedPath("/politique-de-confidentialite", lang);
+  // Phrases du texte du bandeau (même texte, découpé aux points).
+  const bannerSentences = t.bannerText
+    .split(". ")
+    .map((part, i, all) => (i < all.length - 1 ? `${part}.` : part));
 
   // Initial check + open-from-footer event
   useEffect(() => {
@@ -83,14 +87,23 @@ export function CookieConsent() {
                   <p className="font-heading text-base font-bold text-brand-black md:text-lg">
                     {t.bannerTitle}
                   </p>
-                  <p className="mt-1 font-body text-sm leading-relaxed text-brand-black/75">
-                    {t.bannerText}{" "}
-                    <Link
-                      to={privacyPath}
-                      className="font-medium text-brand-blue hover:underline"
-                    >
-                      {t.learnMore}
-                    </Link>
+                  {/* Sur téléphone : texte compact et une phrase par bloc. Le bandeau couvre moins
+                      l'écran et aucun de ses blocs n'est plus grand que les textes de la page
+                      (il n'est donc plus le « plus grand élément affiché » mesuré par Google). */}
+                  <p className="mt-1 font-body text-[13px] leading-snug text-brand-black/75 md:text-sm md:leading-relaxed">
+                    {bannerSentences.map((sentence, i) => (
+                      <span key={i} className="block md:inline">
+                        {sentence}{" "}
+                        {i === bannerSentences.length - 1 && (
+                          <Link
+                            to={privacyPath}
+                            className="font-medium text-brand-blue hover:underline"
+                          >
+                            {t.learnMore}
+                          </Link>
+                        )}
+                      </span>
+                    ))}
                   </p>
                 </div>
               </div>

@@ -1,21 +1,21 @@
 import { useEffect, type RefObject } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { whenIdle } from "@/lib/defer";
 
-gsap.registerPlugin(ScrollTrigger);
+type RevealModule = typeof import("@/lib/gsap-reveal");
+
+let loaded: RevealModule | null = null;
 
 /**
- * Scanne le DOM dans `scopeRef` et applique des animations selon `data-anim`.
- * Variants supportés :
- *  - "split"    : mots qui montent (mask + opacity)
- *  - "chars"    : lettres une à une (rotation légère)
- *  - "fade-up"  : translate Y + opacity
- *  - "fade"     : opacity
- *  - "reveal-img": image qui se révèle (clip-path + scale)
- *  - "stagger"  : enfants directs animés en cascade
+ * Applique les animations `data-anim` (voir src/lib/gsap-reveal.ts) à l'arbre
+ * de `scopeRef`.
+ *
+ * gsap est chargé après le premier affichage. Tant qu'il n'est pas là, tout le
+ * contenu est visible tel quel. Quand il arrive en retard, ce qui est déjà à
+ * l'écran n'est pas ré-animé (pas de texte qui disparaît puis réapparaît) ;
+ * seul ce qui se trouve plus bas dans la page est animé au défilement.
+ * Une fois gsap chargé, les pages suivantes s'animent dès leur affichage.
  *
  * Respecte prefers-reduced-motion : sortie immédiate sans animer.
- * Cleanup automatique via gsap.context().
  */
 export function useGsapReveal<T extends HTMLElement>(
   scopeRef: RefObject<T>,
@@ -28,215 +28,26 @@ export function useGsapReveal<T extends HTMLElement>(
     if (!scope) return;
     if (reduce) return; // tout reste visible immédiatement
 
-    const ctx = gsap.context(() => {
-      // SPLIT — mots qui montent
-      scope.querySelectorAll<HTMLElement>('[data-anim="split"]').forEach((el) => {
-        if (el.dataset.animApplied) return;
-        const text = el.textContent ?? "";
-        const words = text.split(/(\s+)/);
-        el.textContent = "";
-        const spans: HTMLSpanElement[] = [];
-        words.forEach((w) => {
-          if (/^\s+$/.test(w)) {
-            el.appendChild(document.createTextNode(w));
-            return;
-          }
-          const wrap = document.createElement("span");
-          wrap.style.display = "inline-block";
-          wrap.style.overflow = "hidden";
-          wrap.style.verticalAlign = "bottom";
-          const inner = document.createElement("span");
-          inner.style.display = "inline-block";
-          inner.textContent = w;
-          wrap.appendChild(inner);
-          el.appendChild(wrap);
-          spans.push(inner);
+    if (loaded) return loaded.applyReveal(scope, false);
+
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+    const cancelIdle = whenIdle(() => {
+      import("@/lib/gsap-reveal")
+        .then((mod) => {
+          loaded = mod;
+          if (!cancelled) cleanup = mod.applyReveal(scope, true);
+        })
+        .catch(() => {
+          // chargement impossible : le contenu reste affiché sans animation
         });
-        el.dataset.animApplied = "1";
-        const delay = parseFloat(el.dataset.delay ?? "0") || 0;
-        const stagger = parseFloat(el.dataset.stagger ?? "0.045") || 0.045;
-        gsap.fromTo(
-          spans,
-          { yPercent: 110, opacity: 0 },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 1.05,
-            ease: "expo.out",
-            stagger,
-            delay,
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          },
-        );
-      });
+    });
 
-      // CHARS — lettre par lettre
-      scope.querySelectorAll<HTMLElement>('[data-anim="chars"]').forEach((el) => {
-        if (el.dataset.animApplied) return;
-        const walk = (node: Node, out: HTMLElement[]) => {
-          if (node.nodeType === Node.TEXT_NODE) {
-            const txt = node.textContent ?? "";
-            const frag = document.createDocumentFragment();
-            // Split into words to prevent mid-word line breaks.
-            const tokens = txt.split(/(\s+)/);
-            tokens.forEach((tok) => {
-              if (tok === "") return;
-              if (/^\s+$/.test(tok)) {
-                frag.appendChild(document.createTextNode(tok));
-                return;
-              }
-              const wordWrap = document.createElement("span");
-              wordWrap.style.display = "inline-block";
-              wordWrap.style.whiteSpace = "nowrap";
-              for (const ch of tok) {
-                const s = document.createElement("span");
-                s.style.display = "inline-block";
-                s.textContent = ch;
-                wordWrap.appendChild(s);
-                out.push(s);
-              }
-              frag.appendChild(wordWrap);
-            });
-            (node as ChildNode).replaceWith(frag);
-          } else if (node.nodeType === Node.ELEMENT_NODE) {
-            Array.from(node.childNodes).forEach((c) => walk(c, out));
-          }
-        };
-        const chars: HTMLElement[] = [];
-        Array.from(el.childNodes).forEach((c) => walk(c, chars));
-        el.dataset.animApplied = "1";
-        const delay = parseFloat(el.dataset.delay ?? "0") || 0;
-        const stagger = parseFloat(el.dataset.stagger ?? "0.025") || 0.025;
-
-        const tween = gsap.fromTo(
-          chars,
-          { yPercent: 60, rotate: 6, opacity: 0 },
-          {
-            yPercent: 0,
-            rotate: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: "expo.out",
-            stagger,
-            delay,
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
-          },
-        );
-
-        // Fallback de sécurité 2.5s
-        window.setTimeout(() => {
-          if (chars[0]) {
-            const cs = window.getComputedStyle(chars[0]);
-            if (parseFloat(cs.opacity) < 0.95) {
-              gsap.set(chars, { yPercent: 0, rotate: 0, opacity: 1 });
-              tween.kill();
-            }
-          }
-        }, 2500);
-      });
-
-      // FADE-UP
-      scope.querySelectorAll<HTMLElement>('[data-anim="fade-up"]').forEach((el) => {
-        const delay = parseFloat(el.dataset.delay ?? "0") || 0;
-        gsap.fromTo(
-          el,
-          { y: 36, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1.1,
-            ease: "expo.out",
-            delay,
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          },
-        );
-      });
-
-      // FADE
-      scope.querySelectorAll<HTMLElement>('[data-anim="fade"]').forEach((el) => {
-        const delay = parseFloat(el.dataset.delay ?? "0") || 0;
-        gsap.fromTo(
-          el,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            duration: 1.2,
-            ease: "power2.out",
-            delay,
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
-          },
-        );
-      });
-
-      // REVEAL-IMG
-      scope.querySelectorAll<HTMLElement>('[data-anim="reveal-img"]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          {
-            scale: 1.18,
-            filter: "brightness(0.7)",
-            clipPath: "inset(8% 8% 8% 8%)",
-          },
-          {
-            scale: 1,
-            filter: "brightness(1)",
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: 1.4,
-            ease: "expo.out",
-            scrollTrigger: { trigger: el, start: "top 85%", once: true },
-          },
-        );
-      });
-
-      // STAGGER — enfants directs
-      scope.querySelectorAll<HTMLElement>('[data-anim="stagger"]').forEach((el) => {
-        const stagger = parseFloat(el.dataset.stagger ?? "0.1") || 0.1;
-        const children = Array.from(el.children) as HTMLElement[];
-        if (children.length === 0) return;
-        gsap.fromTo(
-          children,
-          { y: 40, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.9,
-            ease: "expo.out",
-            stagger,
-            scrollTrigger: { trigger: el, start: "top 85%", once: true },
-          },
-        );
-      });
-
-      ScrollTrigger.refresh();
-
-      // Filet de sécurité : si après 3s un élément data-anim est encore opacity 0
-      // (déclencheur jamais activé, élément hors flux de scroll, etc.), on le
-      // rend visible. Mieux vaut pas d'anim que du texte invisible.
-      const safetyTimer = window.setTimeout(() => {
-        scope
-          .querySelectorAll<HTMLElement>(
-            '[data-anim="fade"], [data-anim="fade-up"], [data-anim="reveal-img"]',
-          )
-          .forEach((el) => {
-            const cs = window.getComputedStyle(el);
-            if (parseFloat(cs.opacity) < 0.05) {
-              gsap.set(el, { opacity: 1, y: 0, clearProps: "filter,clip-path,scale" });
-            }
-          });
-        scope.querySelectorAll<HTMLElement>('[data-anim="stagger"]').forEach((el) => {
-          Array.from(el.children).forEach((c) => {
-            const cs = window.getComputedStyle(c as HTMLElement);
-            if (parseFloat(cs.opacity) < 0.05) {
-              gsap.set(c, { opacity: 1, y: 0 });
-            }
-          });
-        });
-      }, 3000);
-
-      return () => window.clearTimeout(safetyTimer);
-    }, scope);
-
-    return () => ctx.revert();
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      cleanup?.();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }

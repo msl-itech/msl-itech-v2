@@ -6,7 +6,7 @@ import { ScrollToTop } from "./ScrollToTop";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { RevealRoot } from "@/components/RevealRoot";
-import ChatBot from "@/components/ChatBot";
+import { DeferredChatBot } from "@/components/DeferredChatBot";
 import { initTracker, trackPageVisit } from "@/lib/visitor-tracker";
 import { CookieConsent } from "@/components/CookieConsent";
 import { FeaturedArticlePopup } from "@/components/FeaturedArticlePopup";
@@ -54,7 +54,7 @@ export const Layout = () => {
         </Suspense>
       </main>
       <Footer />
-      <ChatBot />
+      <DeferredChatBot />
       <CookieConsent />
       {isHome && <FeaturedArticlePopup />}
     </div>

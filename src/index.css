@@ -17,7 +17,7 @@
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
-  font-weight: 300 500;
+  font-weight: 100 1000;
   font-display: swap;
   src: url('/fonts/dm-sans-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -80,6 +80,7 @@
 }
 @font-face {
   font-family: 'DM Sans Fallback';
+  font-weight: 100 500;
   src: local("Arial");
   size-adjust: 103.54%;
   ascent-override: 95.81%;
@@ -87,11 +88,31 @@
   line-gap-override: 0%;
 }
 @font-face {
+  font-family: 'DM Sans Fallback';
+  font-weight: 600 1000;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 101%;
+  ascent-override: 98.22%;
+  descent-override: 30.69%;
+  line-gap-override: 0%;
+}
+@font-face {
   font-family: 'DM Sans Fallback Android';
+  font-weight: 100 500;
   src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
   size-adjust: 104.31%;
   ascent-override: 95.1%;
   descent-override: 29.72%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'DM Sans Fallback Android';
+  font-weight: 600 1000;
+  src: local("Roboto Bold"), local("Roboto-Bold"), local("Roboto");
+  size-adjust: 107.5%;
+  ascent-override: 92.28%;
+  descent-override: 28.84%;
   line-gap-override: 0%;
 }
 
@@ -308,15 +329,17 @@ html.lenis-active body {
   overscroll-behavior: none;
 }
 
-/* Préparation des éléments animés via GSAP : invisibles avant init pour éviter
-   le flash. Si reduced-motion, on force la visibilité. */
+/* Préparation des éléments animés via GSAP : invisibles avant animation pour
+   éviter le flash. Actif seulement une fois gsap chargé (html.anim-ready) :
+   au premier affichage et sans JavaScript, tout le contenu reste visible.
+   data-anim-done = élément déjà affiché avant l'arrivée de gsap, jamais masqué. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-anim="fade"],
-  [data-anim="fade-up"],
-  [data-anim="reveal-img"] {
+  html.anim-ready [data-anim="fade"]:not([data-anim-done]),
+  html.anim-ready [data-anim="fade-up"]:not([data-anim-done]),
+  html.anim-ready [data-anim="reveal-img"]:not([data-anim-done]) {
     opacity: 0;
   }
-  [data-anim="stagger"] > * {
+  html.anim-ready [data-anim="stagger"]:not([data-anim-done]) > * {
     opacity: 0;
   }
 }

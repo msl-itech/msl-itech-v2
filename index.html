@@ -38,6 +38,9 @@
 
     <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- Photo du hero de l'accueil (FR et EN) : préchargée seulement là où elle s'affiche (accueil, écrans ≥ 768 px) -->
+    <link id="hero-preload" rel="preload" as="image" href="/src/assets/hero-ma.webp" media="not all" fetchpriority="high">
+    <script>if(/^\/(en\/?)?$/.test(location.pathname))document.getElementById("hero-preload").media="(min-width: 768px)"</script>
 
     <!-- Schema.org ProfessionalService — injecté dynamiquement par useProductSeo sur les pages entité -->
     <!-- Microsoft Clarity est chargé conditionnellement via analytics.ts après consentement -->
