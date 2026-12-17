@@ -41,9 +41,31 @@ export const caseImageByKey: Record<string, string> = {
   agriculture: caseMa,
 };
 
-/** Alt honnête : le visuel est une illustration sectorielle, pas une photo du projet. */
-export function caseImageAlt(sector: string, isIllustration: boolean, name: string) {
-  return isIllustration
+const caseImageDescriptionByKey: Record<string, string> = {
+  scaleup: "Collaborateurs réunis autour d'une table avec des ordinateurs portables",
+  hospitality: "Serveur dans un restaurant éclairé par le soleil couchant",
+  btp: "Grues et structure d'un bâtiment en construction au coucher du soleil",
+  realestate: "Façade d'un immeuble résidentiel en briques avec des fenêtres illuminées",
+  wholesale: "Employé consultant une tablette dans une allée d'entrepôt",
+  b2b: "Allée d'entrepôt bordée de hautes étagères remplies de cartons",
+  church: "Assemblée réunie dans une église pendant une cérémonie",
+  renovation: "Trois ouvriers en casque consultant des plans sur un chantier",
+  daycare: "Enfants et accompagnants dans une salle de jeux lumineuse",
+  health: "Deux soignants en blouse blanche échangeant dans une salle de consultation",
+  services: "Trois professionnels réunis autour d'un ordinateur portable",
+  retail: "Allées d'un entrepôt avec des rayonnages remplis de cartons",
+  logistics: "Camions de transport stationnés au crépuscule",
+  materials: "Ligne de production automatisée dans une usine",
+  engineering: "Main annotant un plan d'architecture avec une règle et un stylo",
+  finance: "Tableau de bord financier avec des courbes et des indicateurs sur un écran",
+  transport: "Autocars alignés sur une route au soleil couchant",
+  food: "Pain et produits alimentaires dans un atelier de fabrication",
+  agriculture: "Grues sur un chantier au soleil couchant",
+};
+
+/** Description fidèle du visuel ; les illustrations ne sont pas présentées comme des photos client. */
+export function caseImageAlt(imageKey: string, sector: string, isIllustration: boolean, name: string) {
+  return caseImageDescriptionByKey[imageKey] ?? (isIllustration
     ? `Illustration sectorielle — ${sector}`
-    : `Projet Odoo réalisé par MSL-iTECH pour ${name}`;
+    : `Projet Odoo réalisé par MSL-iTECH pour ${name}`);
 }

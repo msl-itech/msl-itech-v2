@@ -167,7 +167,7 @@ export default function OurApproachPage() {
             <div className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] md:rounded-[36px]">
               <img
                 src={pillarErp}
-                alt="MSL-iTECH consultants presenting the Odoo implementation methodology — scoping, configuration and SME support"
+                alt="Two desktop monitors displaying business dashboards with charts and performance indicators"
                 className="absolute inset-0 h-full w-full object-cover"
                 loading="eager"
                 fetchPriority="high"

@@ -167,7 +167,7 @@ export default function TarifsPage() {
             <div className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] md:rounded-[36px]">
               <img
                 src={pillarErp}
-                alt="Consultants MSL-iTECH présentant la méthodologie d'implémentation Odoo — cadrage, paramétrage et accompagnement des PME"
+                alt="Deux écrans sur un bureau affichant des tableaux de bord avec des graphiques de gestion"
                 className="absolute inset-0 h-full w-full object-cover"
                 loading="eager" fetchPriority="high" decoding="async"
               />

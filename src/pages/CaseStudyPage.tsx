@@ -81,7 +81,7 @@ export default function CaseStudyPage() {
               <figure className="overflow-hidden rounded-[24px] border" style={{ borderColor: "var(--grey-light)" }}>
                 <img
                   src={image}
-                  alt={caseImageAlt(study.sector, study.imageIsIllustration, study.name)}
+                  alt={caseImageAlt(study.imageKey, study.sector, study.imageIsIllustration, study.name)}
                   className="h-64 w-full object-cover md:h-80"
                   loading="eager"
                   decoding="async"

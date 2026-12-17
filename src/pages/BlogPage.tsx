@@ -36,7 +36,7 @@ const IconWhatsApp = () => (
 );
 import { useProductSeo } from "@/hooks/useProductSeo";
 import { getPostBySlug, getRelatedPosts } from "@/content/blogPosts";
-import { blogImageBySlug } from "@/lib/blog-images";
+import { blogImageAltBySlug, blogImageBySlug } from "@/lib/blog-images";
 import { getHubForPost } from "@/lib/blog-hubs";
 
 /* ------------------------------------------------------------------ *
@@ -554,7 +554,7 @@ export default function BlogPage() {
             >
               <img
                 src={blogImageBySlug[post.slug]}
-                alt={`Illustration : ${post.title}`}
+                alt={blogImageAltBySlug[post.slug] ?? `Illustration de l'article : ${post.title}`}
                 className="block aspect-[16/9] w-full object-cover"
                 width={1280}
                 height={720}
@@ -860,7 +860,7 @@ export default function BlogPage() {
                     {blogImageBySlug[rp.slug] && (
                       <img
                         src={blogImageBySlug[rp.slug]}
-                        alt={`Illustration : ${rp.title}`}
+                        alt={blogImageAltBySlug[rp.slug] ?? `Illustration de l'article : ${rp.title}`}
                         className="aspect-[16/9] w-full object-cover"
                         loading="lazy"
                         decoding="async"

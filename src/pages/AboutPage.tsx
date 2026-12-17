@@ -148,7 +148,7 @@ export default function AboutPage() {
             <div className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] md:rounded-[36px]">
               <img
                 src={pillarErp}
-                alt="Équipe de consultants Odoo certifiés MSL-iTECH réunie autour d'un tableau de bord ERP au Maroc"
+                alt="Deux écrans sur un bureau affichant des tableaux de bord avec des graphiques de gestion"
                 className="absolute inset-0 h-full w-full object-cover"
                 loading="eager"
                 fetchPriority="high"
@@ -360,7 +360,7 @@ export default function AboutPage() {
                   >
                     <img
                       src={m.photo}
-                      alt={`${m.name} — ${m.role} chez MSL-iTECH`}
+                      alt={`Portrait de ${m.name}, ${m.role} chez MSL-iTECH`}
                       className="absolute inset-0 h-full w-full object-cover object-top grayscale transition duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
                       loading="lazy"
                       decoding="async"

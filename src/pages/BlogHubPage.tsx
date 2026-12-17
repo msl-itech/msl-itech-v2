@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Calendar, Clock, Sparkles } from "lucide-react";
 import { useProductSeo } from "@/hooks/useProductSeo";
 import { blogPosts } from "@/content/blogPosts";
-import { blogImageBySlug } from "@/lib/blog-images";
+import { blogImageAltBySlug, blogImageBySlug } from "@/lib/blog-images";
 import { getHubBySlug, getPostsByHub, BLOG_HUBS } from "@/lib/blog-hubs";
 
 export default function BlogHubPage() {
@@ -136,7 +136,7 @@ export default function BlogHubPage() {
                   <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:w-64 shrink-0">
                     <img
                       src={blogImageBySlug[p.slug]}
-                      alt={`Illustration : ${p.title}`}
+                      alt={blogImageAltBySlug[p.slug] ?? `Illustration de l'article : ${p.title}`}
                       className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       loading="lazy"
                       decoding="async"

@@ -97,7 +97,7 @@ export const Header = () => {
         >
           <img
             src={logoDark}
-            alt="MSL-iTECH"
+            alt={lang === "en" ? "MSL-iTECH, Odoo partner and digital agency" : "MSL-iTECH, partenaire Odoo et agence digitale"}
             className="h-8 w-auto"
             width="288"
             height="120"
@@ -278,7 +278,7 @@ export const Header = () => {
               className="flex items-center"
               aria-label={t.header.homeAria}
             >
-              <img src={logoDark} alt="MSL-iTECH" className="h-8 w-auto" width="288" height="120" loading="eager" decoding="async" />
+              <img src={logoDark} alt={lang === "en" ? "MSL-iTECH, Odoo partner and digital agency" : "MSL-iTECH, partenaire Odoo et agence digitale"} className="h-8 w-auto" width="288" height="120" loading="eager" decoding="async" />
             </Link>
             <div className="flex items-center gap-3">
               <LanguageSwitch />

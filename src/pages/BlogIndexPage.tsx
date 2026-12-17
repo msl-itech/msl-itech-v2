@@ -4,7 +4,7 @@ import { ArrowRight, Calendar, Clock, Sparkles } from "lucide-react";
 import { useProductSeo } from "@/hooks/useProductSeo";
 import { HeroCursorGlow } from "@/components/HeroCursorGlow";
 import { blogPosts } from "@/content/blogPosts";
-import { blogImageBySlug } from "@/lib/blog-images";
+import { blogImageAltBySlug, blogImageBySlug } from "@/lib/blog-images";
 import pillarMarketing from "@/assets/home/pillar-marketing.webp";
 import ctaBg from "@/assets/home/cta-bg.webp";
 
@@ -102,7 +102,7 @@ export default function BlogIndexPage() {
             <div className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] md:rounded-[36px]">
               <img
                 src={pillarMarketing}
-                alt="Bureau de travail avec ordinateur affichant des articles sur Odoo, l'ERP et la transformation digitale des PME marocaines"
+                alt="Graphique en barres dorées avec une courbe ascendante sur fond bleu pétrole"
                 className="absolute inset-0 h-full w-full object-cover"
               loading="eager" fetchPriority="high" decoding="async"/>
               <div
@@ -216,7 +216,7 @@ export default function BlogIndexPage() {
                 {blogImageBySlug[featured.slug] ? (
                   <img
                     src={blogImageBySlug[featured.slug]}
-                    alt={`${featured.title} — ${featured.category}`}
+                    alt={blogImageAltBySlug[featured.slug] ?? `Illustration de l'article : ${featured.title}`}
                     className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     loading="lazy"
                     width={1280}
@@ -354,7 +354,7 @@ export default function BlogIndexPage() {
                   {blogImageBySlug[p.slug] ? (
                     <img
                       src={blogImageBySlug[p.slug]}
-                      alt={`${p.title} — ${p.category}`}
+                      alt={blogImageAltBySlug[p.slug] ?? `Illustration de l'article : ${p.title}`}
                       className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
                       width={1280}

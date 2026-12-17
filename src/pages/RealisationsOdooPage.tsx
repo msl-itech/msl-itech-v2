@@ -114,7 +114,7 @@ export default function RealisationsOdooPage() {
             <div className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] md:rounded-[36px]">
               <img
                 src={pillarWeb}
-                alt="Interfaces Odoo ERP déployées par MSL-iTECH pour des PME — CRM, gestion de stock, facturation"
+                alt="Panneaux translucides superposés sur un fond bleu pétrole"
                 className="absolute inset-0 h-full w-full object-cover"
                 loading="eager"
                 fetchPriority="high"
@@ -264,7 +264,7 @@ export default function RealisationsOdooPage() {
                   <div className="relative h-56 overflow-hidden md:h-64">
                     <img
                       src={caseImageByKey[c.imageKey]}
-                      alt={caseImageAlt(c.sector, c.imageIsIllustration, c.name)}
+                      alt={caseImageAlt(c.imageKey, c.sector, c.imageIsIllustration, c.name)}
                       className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       loading="lazy"
                       decoding="async"

@@ -266,7 +266,7 @@ export default function CaseStudiesPage() {
             <div className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] md:rounded-[36px]">
               <img
                 src={pillarWeb}
-                alt="Illustration of an Odoo ERP management dashboard alongside a React website mockup — MSL-iTECH ERP and web projects"
+                alt="Overlapping translucent glass panels against a deep teal background"
                 className="absolute inset-0 h-full w-full object-cover"
                 loading="eager"
                 fetchPriority="high"

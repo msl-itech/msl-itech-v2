@@ -150,7 +150,7 @@ export default function AboutPageEn() {
             <div className="absolute inset-0 -z-10 overflow-hidden rounded-[28px] md:rounded-[36px]">
               <img
                 src={pillarErp}
-                alt="MSL-iTECH certified Odoo partner consultant team collaborating around an ERP dashboard"
+                alt="Two desktop monitors displaying business dashboards with charts and performance indicators"
                 className="absolute inset-0 h-full w-full object-cover"
                 loading="eager"
                 fetchPriority="high"
@@ -352,7 +352,7 @@ export default function AboutPageEn() {
                   >
                     <img
                       src={m.photo}
-                      alt={`${m.name} — ${m.role} at MSL-iTECH`}
+                      alt={`Portrait of ${m.name}, ${m.role} at MSL-iTECH`}
                       className="absolute inset-0 h-full w-full object-cover object-top grayscale transition duration-500 group-hover:scale-[1.04] group-hover:grayscale-0"
                       loading="lazy"
                       decoding="async"

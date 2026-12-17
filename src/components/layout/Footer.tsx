@@ -130,7 +130,7 @@ export const Footer = () => {
           <Link to={homePath(lang)} aria-label={ui(lang).header.homeAria} className="inline-block">
           <img
             src={logoWhite}
-            alt="MSL-iTECH"
+            alt={lang === "en" ? "MSL-iTECH, Odoo partner and digital agency" : "MSL-iTECH, partenaire Odoo et agence digitale"}
             className="h-9 w-auto"
             width="277"
             height="140"
