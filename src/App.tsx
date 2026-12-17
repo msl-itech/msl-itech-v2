@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -10,6 +10,7 @@ import NotFound from "./pages/NotFound";
 import { clearLegacyPendingLeads } from "@/lib/leads";
 import { captureUtm } from "@/lib/utm";
 import { lazyRetry } from "@/lib/lazy-retry";
+import { marquerCanalClarity } from "@/lib/clarity-canal";
 
 // Lazy-load all secondary routes — keeps the initial bundle (Home + Layout) lean.
 const HomePageEn = lazyRetry(() => import("./pages/en/HomePageEn"));
@@ -73,6 +74,33 @@ const AdminLoginPage = lazyRetry(() => import("./pages/admin/AdminLoginPage"));
 const queryClient = new QueryClient();
 
 const App = () => {
+  const canalClarityMarque = useRef(false);
+
+  useEffect(() => {
+    const marquer = () => {
+      if (canalClarityMarque.current) return;
+      canalClarityMarque.current = true;
+      marquerCanalClarity();
+    };
+    // Le consentement peut charger Clarity bien après le montage de l'app.
+    // La capture reçoit aussi le load des scripts ajoutés ultérieurement.
+    const apresChargement = (event: Event) => {
+      if (event.target instanceof HTMLScriptElement && event.target.id === "clarity-loader") {
+        marquer();
+      }
+    };
+    document.addEventListener("load", apresChargement, true);
+
+    const script = document.getElementById("clarity-loader") as HTMLScriptElement | null;
+    if (script && typeof window.clarity === "function" &&
+        performance.getEntriesByName(script.src).some((entry) =>
+          (entry as PerformanceResourceTiming).responseEnd > 0)) {
+      marquer();
+    }
+
+    return () => document.removeEventListener("load", apresChargement, true);
+  }, []);
+
   useEffect(() => {
     // Capture les UTM dès le premier rendu, quelle que soit la page d'entrée.
     // Doit être appelé avant tout routing pour préserver referrer + landing URL.
